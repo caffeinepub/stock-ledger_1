@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a print-ready Excel-style stock tracking workbook/template that records daily opening stock, purchases, total quantity, sales, price, and closing stock for each item, organized by month and year, with an 'Add Items' function.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-year-month-based-stock-ledger-screen-where-the-user-can-select-a-year-and-a-month-and-the-app-generates-a-full-month-table-with-one-row-per-day-1-last-day-of-the-selected-month",
+      "title": "Create a Year/Month-based stock ledger screen where the user can select a year and a month and the app generates a full month table with one row per day (1..last day of the selected month).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-excel-like-table-layout-where-items-are-shown-as-columns-and-days-are-shown-as-rows-for-each-item-show-the-following-sub-columns-per-day-opening-stock-purchase-total-quantity-sales-price-closing-stock",
+      "title": "Implement an Excel-like table layout where items are shown as columns and days are shown as rows; for each item, show the following sub-columns per day: Opening Stock, Purchase, Total Quantity, Sales, Price, Closing Stock.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-add-item-action-that-lets-the-user-create-a-new-item-at-minimum-item-name-and-immediately-adds-that-item-as-a-new-column-group-in-the-monthly-table",
+      "title": "Add an “Add Item” action that lets the user create a new item (at minimum: item name) and immediately adds that item as a new column group in the monthly table.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-support-editing-daily-values-per-item-opening-stock-purchase-sales-price-and-automatically-compute-total-quantity-and-closing-stock-for-each-day-and-item-based-on-entered-values",
+      "title": "Support editing daily values per item (Opening Stock, Purchase, Sales, Price) and automatically compute Total Quantity and Closing Stock for each day and item based on entered values.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-print-ready-view-and-print-action-that-formats-the-month-ledger-to-fit-cleanly-on-paper-a4-letter-includes-the-selected-month-year-title-repeats-table-headers-on-new-pages-where-possible-and-hides-non-essential-ui-during-printing",
+      "title": "Provide a print-ready view and print action that formats the month ledger to fit cleanly on paper (A4/Letter), includes the selected month/year title, repeats table headers on new pages where possible, and hides non-essential UI during printing.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-export-option-to-download-the-current-month-ledger-in-an-excel-compatible-file-format-so-the-user-can-open-it-in-excel-as-a-single-file-for-that-month",
+      "title": "Add an export option to download the current month ledger in an Excel-compatible file format so the user can open it in Excel as a single file for that month.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-visual-theme-for-the-app-colors-typography-spacing-that-supports-an-accounting-ledger-feel-with-warm-neutrals-and-high-contrast-gridlines-avoid-blue-purple-as-primary-brand-colors",
+      "title": "Apply a coherent visual theme for the app (colors, typography, spacing) that supports an “accounting/ledger” feel with warm neutrals and high-contrast gridlines; avoid blue/purple as primary brand colors.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a printable Excel-style stock tracking file/workbook with monthly sections (days as rows, items as columns) and fields for opening stock, purchase, total quantity, sales, price, and closing stock, plus an 'Add Items' capability.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Persist ledger data in the backend so that items and daily records are stored per year/month/day and can be loaded back reliably for printing and later edits.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Stock Ledger",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

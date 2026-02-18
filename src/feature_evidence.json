@@ -1,0 +1,143 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-year-month-based-stock-ledger-screen-where-the-user-can-select-a-year-and-a-month-and-the-app-generates-a-full-month-table-with-one-row-per-day-1-last-day-of-the-selected-month",
+      "featureTitle": "Create a Year/Month-based stock ledger screen where the user can select a year and a month and the app generates a full month table with one row per day (1..last day of the selected month).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/lib/date.ts",
+        "frontend/src/pages/LedgerPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-excel-like-table-layout-where-items-are-shown-as-columns-and-days-are-shown-as-rows-for-each-item-show-the-following-sub-columns-per-day-opening-stock-purchase-total-quantity-sales-price-closing-stock",
+      "featureTitle": "Implement an Excel-like table layout where items are shown as columns and days are shown as rows; for each item, show the following sub-columns per day: Opening Stock, Purchase, Total Quantity, Sales, Price, Closing Stock.",
+      "files": [
+        "frontend/src/components/LedgerTable.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/LedgerPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-add-item-action-that-lets-the-user-create-a-new-item-at-minimum-item-name-and-immediately-adds-that-item-as-a-new-column-group-in-the-monthly-table",
+      "featureTitle": "Add an “Add Item” action that lets the user create a new item (at minimum: item name) and immediately adds that item as a new column group in the monthly table.",
+      "files": [
+        "frontend/src/components/AddItemDialog.tsx",
+        "frontend/src/hooks/useLedgerData.ts",
+        "frontend/src/pages/LedgerPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-support-editing-daily-values-per-item-opening-stock-purchase-sales-price-and-automatically-compute-total-quantity-and-closing-stock-for-each-day-and-item-based-on-entered-values",
+      "featureTitle": "Support editing daily values per item (Opening Stock, Purchase, Sales, Price) and automatically compute Total Quantity and Closing Stock for each day and item based on entered values.",
+      "files": [
+        "frontend/src/components/LedgerTable.tsx",
+        "frontend/src/hooks/useLedgerData.ts",
+        "frontend/src/pages/LedgerPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-a-print-ready-view-and-print-action-that-formats-the-month-ledger-to-fit-cleanly-on-paper-a4-letter-includes-the-selected-month-year-title-repeats-table-headers-on-new-pages-where-possible-and-hides-non-essential-ui-during-printing",
+      "featureTitle": "Provide a print-ready view and print action that formats the month ledger to fit cleanly on paper (A4/Letter), includes the selected month/year title, repeats table headers on new pages where possible, and hides non-essential UI during printing.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/pages/LedgerPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-export-option-to-download-the-current-month-ledger-in-an-excel-compatible-file-format-so-the-user-can-open-it-in-excel-as-a-single-file-for-that-month",
+      "featureTitle": "Add an export option to download the current month ledger in an Excel-compatible file format so the user can open it in Excel as a single file for that month.",
+      "files": [
+        "frontend/src/lib/exportLedger.ts",
+        "frontend/src/pages/LedgerPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-visual-theme-for-the-app-colors-typography-spacing-that-supports-an-accounting-ledger-feel-with-warm-neutrals-and-high-contrast-gridlines-avoid-blue-purple-as-primary-brand-colors",
+      "featureTitle": "Apply a coherent visual theme for the app (colors, typography, spacing) that supports an “accounting/ledger” feel with warm neutrals and high-contrast gridlines; avoid blue/purple as primary brand colors.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/pages/LedgerPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

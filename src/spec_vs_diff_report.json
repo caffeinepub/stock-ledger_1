@@ -1,0 +1,50 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-18T05:00:07.411Z",
+  "summary": "Most core ledger functionality appears implemented: year/month selection, item-based column groups with editable fields, backend methods to add items and edit/load entries, print trigger and print CSS, and an export function (CSV). A few requirements cannot be confirmed due to truncated diffs, and authentication-related scaffolding was added even though it was not requested.",
+  "missing_requirements": [
+    {
+      "id": "REQ-6",
+      "requirement": "Printed output includes a visible month/year heading.",
+      "reason": "Print CSS and print button are present, but the diff for LedgerPage.tsx is truncated before showing whether a dedicated print-visible month/year heading is rendered in the DOM (e.g., a 'print:block' heading).",
+      "evidence": [
+        "frontend/src/pages/LedgerPage.tsx (truncated)",
+        "frontend/src/index.css (@media print styles present)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication context/provider and identity-aware actor creation (anonymous vs authenticated actor).",
+      "reason": "The BuildRequest did not request authentication; it only notes Internet Identity is allowed if authentication is later needed. The diff adds full Internet Identity provider and identity-based actor recreation/invalidation logic.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx (InternetIdentityProvider wrapper)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AddItemDialog.tsx",
+    "frontend/src/components/LedgerTable.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useLedgerData.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/date.ts",
+    "frontend/src/lib/exportLedger.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/LedgerPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Stock Ledger — Monthly Printable Excel-style Ledger",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add a year/month selector and render a ledger table with one row per day for the selected month.",
+      "acceptanceCriteria": [
+        "User can select a year and a month from the UI.",
+        "For the selected month, the table renders rows for every day of that month (e.g., 31 rows for January).",
+        "Switching month/year updates the displayed table accordingly."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LedgerPage.tsx",
+          "operation": "create",
+          "description": "Create the main ledger screen with Year/Month controls and state, and render the month view with one row per day (1..last day) derived from the selected Year/Month."
+        },
+        {
+          "path": "frontend/src/lib/date.ts",
+          "operation": "create",
+          "description": "Add date utilities to compute days-in-month (including leap years) and produce the day list (1..last day) for the selected Year/Month."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the LedgerPage into the app as the primary screen so it is reachable on initial load (no orphan page)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement an Excel-like ledger table with items as column groups and required sub-columns per item for each day row.",
+      "acceptanceCriteria": [
+        "The table shows item names as column groups.",
+        "Each item column group contains exactly these sub-columns: Opening Stock, Purchase, Total Quantity, Sales, Price, Closing Stock.",
+        "Each day row allows data entry/display for each sub-column for each item (with horizontal scrolling if needed)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LedgerTable.tsx",
+          "operation": "create",
+          "description": "Create the spreadsheet-like table UI: days as rows, items as column groups, and sub-columns per item (Opening Stock, Purchase, Total Quantity, Sales, Price, Closing Stock), including horizontal scrolling and aligned numeric cells."
+        },
+        {
+          "path": "frontend/src/pages/LedgerPage.tsx",
+          "operation": "modify",
+          "description": "Connect loaded item list to LedgerTable so column groups render dynamically per item and per selected month/year."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global table/gridline styles to make the ledger resemble a spreadsheet (clear borders, consistent typography, numeric alignment), while remaining readable on screen."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add an Add Item action to create a new item and immediately show it as a new column group, with persistence via backend calls.",
+      "acceptanceCriteria": [
+        "An “Add Item” button is visible on the ledger screen.",
+        "Adding an item updates the table to include the new item as a column group without requiring a page reload.",
+        "New items persist and appear when the user revisits the same year/month later (after refresh)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AddItemDialog.tsx",
+          "operation": "create",
+          "description": "Implement an Add Item dialog using shadcn-ui components (Dialog, Button, Input) to capture an English item name and submit; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useLedgerData.ts",
+          "operation": "create",
+          "description": "Add frontend data hooks that call backendInterface getAllItems/addItem and refresh cached items so new items appear immediately after creation."
+        },
+        {
+          "path": "frontend/src/pages/LedgerPage.tsx",
+          "operation": "modify",
+          "description": "Place a visible “Add Item” button on the ledger screen, open AddItemDialog, and after successful add, refresh items and re-render the table without a full reload."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Enable editing of daily values per item and auto-compute Total Quantity and Closing Stock while saving changes via backend calls.",
+      "acceptanceCriteria": [
+        "User can enter/update Opening Stock, Purchase, Sales, and Price for any day and item.",
+        "Total Quantity is computed automatically for each day/item (e.g., Opening Stock + Purchase).",
+        "Closing Stock is computed automatically for each day/item (e.g., Total Quantity - Sales).",
+        "Computed fields are not directly editable by default (unless explicitly enabled via UI controls)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useLedgerData.ts",
+          "operation": "modify",
+          "description": "Add load/save helpers to retrieve month data (via backendInterface getAllEntriesForMonth) and persist edits (via backendInterface editEntry) for the selected Year/Month/Day/Item, and keep the UI state in sync."
+        },
+        {
+          "path": "frontend/src/components/LedgerTable.tsx",
+          "operation": "modify",
+          "description": "Implement editable cells for Opening Stock, Purchase, Sales, and Price; compute Total Quantity and Closing Stock in the UI and render them read-only by default; trigger save actions on edit (e.g., on blur) and update displayed values without page reload."
+        },
+        {
+          "path": "frontend/src/pages/LedgerPage.tsx",
+          "operation": "modify",
+          "description": "For the selected Year/Month, load existing entries for all items and pass a normalized month/day/item model to LedgerTable so edits and computed fields reflect current stored values."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Provide print-ready formatting and a print action for the current month ledger view.",
+      "acceptanceCriteria": [
+        "A “Print” button triggers the browser print dialog for the current month/year view.",
+        "A dedicated print stylesheet/layout hides navigation and form controls that should not appear on paper (e.g., Add Item button).",
+        "The printed output includes a visible month/year heading.",
+        "The table is styled to look like a spreadsheet (gridlines, readable typography) and remains legible when printed."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LedgerPage.tsx",
+          "operation": "modify",
+          "description": "Add a “Print” button that triggers the browser print dialog and ensure the page includes an English month/year heading suitable for printing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add print-specific CSS (@media print) to hide non-essential UI (e.g., Add Item, Export, selectors), fit the ledger to A4/Letter, preserve gridlines, and repeat table headers across pages where supported."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add an export action to download the currently selected month ledger as an Excel-compatible file.",
+      "acceptanceCriteria": [
+        "User can click an “Export” button to download the currently selected month/year ledger.",
+        "The exported file opens in Excel (or similar spreadsheet software) with day rows and item column groups represented in a readable tabular structure.",
+        "Exported data matches what is shown in the UI for that month/year."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/exportLedger.ts",
+          "operation": "create",
+          "description": "Implement export generation (Excel-compatible CSV) for the selected month/year ledger, flattening the day rows and item sub-columns into a readable single-sheet tabular format."
+        },
+        {
+          "path": "frontend/src/pages/LedgerPage.tsx",
+          "operation": "modify",
+          "description": "Add an “Export” button that uses exportLedger utilities to download the current month/year ledger as a single file and ensures exported content matches the displayed data."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Apply a coherent accounting/ledger visual theme with warm neutrals and high-contrast gridlines (no blue/purple as primary).",
+      "acceptanceCriteria": [
+        "UI uses a consistent palette and typography across the ledger, controls, and headers.",
+        "The ledger table visually resembles a spreadsheet with clear gridlines and aligned numeric columns.",
+        "Primary theme does not use blue/purple as the main branding colors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define/adjust global CSS variables and base styles for a warm-neutral accounting theme (backgrounds, text, borders/gridlines) and consistent typography; ensure primary accents are not blue/purple."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Align Tailwind theme usage with the warm-neutral palette via existing CSS-variable-driven color tokens, ensuring ledger gridlines have strong contrast and primary accents avoid blue/purple."
+        },
+        {
+          "path": "frontend/src/pages/LedgerPage.tsx",
+          "operation": "modify",
+          "description": "Apply consistent spacing/typography for page header, controls, and ledger container to reinforce an accounting/ledger feel using existing (non-immutable) composition of UI components; verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

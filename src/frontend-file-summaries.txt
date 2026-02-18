@@ -1,0 +1,12 @@
+{
+  "frontend/src/App.tsx": "Main application entry point that renders the LedgerPage component.",
+  "frontend/src/pages/LedgerPage.tsx": "Primary ledger screen with year/month selectors, action buttons (Add Item, Export, Print), and the main ledger table display with footer attribution.",
+  "frontend/src/components/LedgerTable.tsx": "Excel-style spreadsheet table component displaying days as rows and items as column groups with editable cells for Opening Stock, Purchase, Sales, Price, and computed Total Quantity and Closing Stock fields.",
+  "frontend/src/components/AddItemDialog.tsx": "Modal dialog component for adding new items to the ledger with form validation and submission handling.",
+  "frontend/src/hooks/useLedgerData.ts": "Custom React Query hooks for managing ledger data operations including fetching items, adding items, loading month data, and saving entry edits.",
+  "frontend/src/lib/date.ts": "Date utility functions for calculating days in a month and converting month numbers to names.",
+  "frontend/src/lib/exportLedger.ts": "CSV export utility that generates Excel-compatible files from ledger data with proper formatting for the selected month.",
+  "frontend/src/index.css": "Global styles with warm neutral OKLCH color system for accounting theme, ledger table gridlines, print-specific styles, and scrollbar customization.",
+  "frontend/tailwind.config.js": "Tailwind configuration with Inter font family, warm neutral color palette using CSS variables, and extended design tokens for the accounting ledger theme.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file for potential future query hooks (all current queries are in useLedgerData.ts)."
+}

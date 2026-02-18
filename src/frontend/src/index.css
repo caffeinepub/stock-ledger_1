@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        --background: 0.98 0.005 45;
+        --foreground: 0.25 0.015 45;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.015 45;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.015 45;
+        --primary: 0.45 0.08 35;
+        --primary-foreground: 0.98 0.005 45;
+        --secondary: 0.92 0.01 45;
+        --secondary-foreground: 0.25 0.015 45;
+        --muted: 0.95 0.008 45;
+        --muted-foreground: 0.55 0.012 45;
+        --accent: 0.88 0.025 35;
+        --accent-foreground: 0.25 0.015 45;
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0.005 45;
+        --border: 0.88 0.01 45;
+        --input: 0.88 0.01 45;
+        --ring: 0.45 0.08 35;
+        --chart-1: 0.65 0.15 35;
+        --chart-2: 0.6 0.12 180;
+        --chart-3: 0.55 0.1 280;
+        --chart-4: 0.7 0.18 50;
+        --chart-5: 0.68 0.16 15;
+    }
+
+    .dark {
+        --background: 0.18 0.01 45;
+        --foreground: 0.95 0.005 45;
+        --card: 0.22 0.012 45;
+        --card-foreground: 0.95 0.005 45;
+        --popover: 0.22 0.012 45;
+        --popover-foreground: 0.95 0.005 45;
+        --primary: 0.75 0.06 40;
+        --primary-foreground: 0.18 0.01 45;
+        --secondary: 0.28 0.015 45;
+        --secondary-foreground: 0.95 0.005 45;
+        --muted: 0.28 0.015 45;
+        --muted-foreground: 0.65 0.01 45;
+        --accent: 0.35 0.02 40;
+        --accent-foreground: 0.95 0.005 45;
+        --destructive: 0.6 0.2 25;
+        --destructive-foreground: 0.95 0.005 45;
+        --border: 0.32 0.015 45;
+        --input: 0.32 0.015 45;
+        --ring: 0.65 0.08 40;
+        --chart-1: 0.65 0.15 35;
+        --chart-2: 0.6 0.12 180;
+        --chart-3: 0.55 0.1 280;
+        --chart-4: 0.7 0.18 50;
+        --chart-5: 0.68 0.16 15;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    }
+}
+
+/* Ledger table styles */
+.ledger-table {
+    @apply w-full border-collapse;
+}
+
+.ledger-table th,
+.ledger-table td {
+    @apply border border-border;
+    min-width: 90px;
+}
+
+.ledger-table th {
+    @apply bg-muted/50 px-2 py-2 text-xs font-semibold;
+}
+
+.ledger-table td {
+    @apply px-1 py-1;
+}
+
+.ledger-table input[type="number"] {
+    @apply w-full;
+}
+
+.ledger-table input[type="number"]::-webkit-inner-spin-button,
+.ledger-table input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.ledger-table input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Print styles */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0.5cm;
+    }
+
+    body {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .print\:hidden {
+        display: none !important;
+    }
+
+    .print\:block {
+        display: block !important;
+    }
+
+    .print\:mb-4 {
+        margin-bottom: 1rem !important;
+    }
+
+    .ledger-container {
+        border: none;
+        overflow: visible;
+    }
+
+    .ledger-table {
+        page-break-inside: auto;
+    }
+
+    .ledger-table tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    .ledger-table thead {
+        display: table-header-group;
+    }
+
+    .ledger-table th,
+    .ledger-table td {
+        border: 1px solid #333 !important;
+        padding: 4px 6px !important;
+        font-size: 9pt;
+    }
+
+    .ledger-table th {
+        background-color: #f5f5f5 !important;
+        font-weight: 600;
+    }
+
+    .ledger-table input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+}
+
+/* Scrollbar styling */
+.ledger-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.ledger-container::-webkit-scrollbar-track {
+    @apply bg-muted;
+}
+
+.ledger-container::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded;
+}
+
+.ledger-container::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+}

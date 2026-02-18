@@ -1,0 +1,169 @@
+{
+  "kind": "build_request",
+  "title": "Printable Excel-style daily stock ledger by month/year with Add Items",
+  "projectName": "Stock Ledger",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a Year/Month-based stock ledger screen where the user can select a year and a month and the app generates a full month table with one row per day (1..last day of the selected month).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "January month naa Items ellam column la irukkanum Days rows la irukkanum indha Madhiri every month kum venum"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can select a year and a month from the UI.",
+        "For the selected month, the table renders rows for every day of that month (e.g., 31 rows for January).",
+        "Switching month/year updates the displayed table accordingly."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement an Excel-like table layout where items are shown as columns and days are shown as rows; for each item, show the following sub-columns per day: Opening Stock, Purchase, Total Quantity, Sales, Price, Closing Stock.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "opening stock,purchase, total quantity, sales, price, closing stock it should be recorded in every day in every month for every year",
+          "Add Items    opening stock  purchase  total  sales price  closing stock excel format la irukkanum idhae Madhiri ella days kum"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The table shows item names as column groups.",
+        "Each item column group contains exactly these sub-columns: Opening Stock, Purchase, Total Quantity, Sales, Price, Closing Stock.",
+        "Each day row allows data entry/display for each sub-column for each item (with horizontal scrolling if needed)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add an “Add Item” action that lets the user create a new item (at minimum: item name) and immediately adds that item as a new column group in the monthly table.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "there must be add items button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "An “Add Item” button is visible on the ledger screen.",
+        "Adding an item updates the table to include the new item as a column group without requiring a page reload.",
+        "New items persist and appear when the user revisits the same year/month later (after refresh)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Support editing daily values per item (Opening Stock, Purchase, Sales, Price) and automatically compute Total Quantity and Closing Stock for each day and item based on entered values.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "opening stock,purchase, total quantity, sales, price, closing stock it should be recorded in every day"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can enter/update Opening Stock, Purchase, Sales, and Price for any day and item.",
+        "Total Quantity is computed automatically for each day/item (e.g., Opening Stock + Purchase).",
+        "Closing Stock is computed automatically for each day/item (e.g., Total Quantity - Sales).",
+        "Computed fields are not directly editable by default (unless explicitly enabled via UI controls)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Persist ledger data in the backend so that items and daily records are stored per year/month/day and can be loaded back reliably for printing and later edits.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "it should be recorded in every day in every month for every year"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes methods to create/list items and to save/load daily records for a given year/month.",
+        "Data remains available after page refresh and can be retrieved for the selected year/month.",
+        "Data is scoped so that different months/years can have different records."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Provide a print-ready view and print action that formats the month ledger to fit cleanly on paper (A4/Letter), includes the selected month/year title, repeats table headers on new pages where possible, and hides non-essential UI during printing.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Important it should be in printable format",
+          "whole aa 1 file aa printable format la venum"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A “Print” button triggers the browser print dialog for the current month/year view.",
+        "A dedicated print stylesheet/layout hides navigation and form controls that should not appear on paper (e.g., Add Item button).",
+        "The printed output includes a visible month/year heading.",
+        "The table is styled to look like a spreadsheet (gridlines, readable typography) and remains legible when printed."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add an export option to download the current month ledger in an Excel-compatible file format so the user can open it in Excel as a single file for that month.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a excel file",
+          "whole aa 1 file aa printable format la venum"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can click an “Export” button to download the currently selected month/year ledger.",
+        "The exported file opens in Excel (or similar spreadsheet software) with day rows and item column groups represented in a readable tabular structure.",
+        "Exported data matches what is shown in the UI for that month/year."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Apply a coherent visual theme for the app (colors, typography, spacing) that supports an “accounting/ledger” feel with warm neutrals and high-contrast gridlines; avoid blue/purple as primary brand colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI uses a consistent palette and typography across the ledger, controls, and headers.",
+        "The ledger table visually resembles a spreadsheet with clear gridlines and aligned numeric columns.",
+        "Primary theme does not use blue/purple as the main branding colors."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor with all logic in backend/main.mo (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or other immutablePaths; compose existing UI components instead.",
+    "All user-facing text must be in English."
+  ],
+  "nonGoals": [
+    "Real-time multi-user collaboration or live updates across browsers.",
+    "Third-party authentication providers (only Internet Identity is allowed if authentication is later needed).",
+    "External databases or cloud storage integrations.",
+    "Mobile-native (React Native) application."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

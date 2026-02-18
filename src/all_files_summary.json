@@ -1,0 +1,21 @@
+{
+  "backend/main.mo": "Motoko canister storing ledger data by item/year/month/day with functions to add items, edit entries, and query daily or monthly records.",
+  "feature_evidence.json": "Feature evidence report mapping high‑level features to frontend source files, components, and test IDs.",
+  "frontend-file-summaries.txt": "JSON file containing short human‑written summaries of each frontend source file.",
+  "frontend/index.css": "Tailwind base and theme variables defining light/dark color tokens, layout styling, and global element resets.",
+  "frontend/index.html": "Basic HTML shell loading the React app entrypoint in a root div.",
+  "frontend/src/App.tsx": "App component that simply renders the LedgerPage.",
+  "frontend/src/components/AddItemDialog.tsx": "Dialog component allowing users to input and submit a new ledger item name.",
+  "frontend/src/components/LedgerTable.tsx": "Interactive spreadsheet‑style ledger table with editable daily fields and computed totals, saving changes via hooks.",
+  "frontend/src/hooks/useActor.ts": "Hook that creates and caches a backend actor, updating queries when identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides a React context and provider for managing Internet Identity authentication using AuthClient, including login state and stored identities.",
+  "frontend/src/hooks/useLedgerData.ts": "Defines React Query hooks for loading items, month ledger data, and saving entries via a backend actor.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file kept for future query hooks.",
+  "frontend/src/index.css": "Global Tailwind CSS setup with theme variables, ledger table styles, print rules, and scrollbar styling.",
+  "frontend/src/lib/date.ts": "Utility functions for getting month names and days in a given month.",
+  "frontend/src/lib/exportLedger.ts": "Generates CSV data from ledger entries and triggers a file download for export.",
+  "frontend/src/main.tsx": "App entry point configuring React Query and Internet Identity providers before rendering the app.",
+  "frontend/src/pages/LedgerPage.tsx": "UI page for viewing and managing ledger data, selecting dates, adding items, printing, and exporting CSV.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom colors, fonts, themes, plugins, and animation settings.",
+  "project_state.json": "JSON describing project metadata, existing stock-ledger features, and new feature requests for generating Excel‑style monthly stock tables. It captures schema versioning, summaries, and detailed feature definitions for the app."
+}
